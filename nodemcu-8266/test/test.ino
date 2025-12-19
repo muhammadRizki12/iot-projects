@@ -1,0 +1,36 @@
+#include <ESP8266WiFi.h>
+
+const char *ssid = "WiFi Family"; //ganti nama wifi
+const char *pass = "20Family";//ganti password
+
+WiFiClient client;
+
+void setup() {
+  // put your setup code here, to run once:
+  Serial.begin(9600);
+  delay(10);
+  
+  Serial.print(" Menghubungkan ke : ");
+  Serial.println(ssid);
+
+  WiFi.begin(ssid, pass);
+  while (WiFi.status() != WL_CONNECTED)
+  {
+    delay(500);
+    Serial.print("….");
+  }
+
+  Serial.print("\nIP address : ");
+  Serial.print(WiFi.localIP());
+  Serial.print("\n");
+  Serial.print("MAC : ");
+  Serial.println(WiFi.macAddress());
+  Serial.println("");
+  Serial.print("Terhubung dengan : ");
+  Serial.println(ssid);
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+
+}
